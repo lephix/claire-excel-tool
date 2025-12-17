@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(test:*)",
+      "Bash(npm start)",
+      "Bash(node test.js:*)",
+      "Bash(tree:*)",
+      "Bash(node server.js:*)",
+      "Bash(node extract_language_mapping.js:*)"
+    ]
+  }
+}

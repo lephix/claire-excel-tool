@@ -1,0 +1,921 @@
+/* Excel数据处理工具 - 样式表 */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #007acc;
+    position: relative;
+}
+
+header h1 {
+    color: #007acc;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* 主内容区域 */
+main {
+    margin-bottom: 40px;
+}
+
+section {
+    margin-bottom: 40px;
+    padding: 30px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+section h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* 文件上传样式 */
+.file-input-group {
+    margin-bottom: 25px;
+}
+
+.file-input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.label-text {
+    margin-right: 5px;
+}
+
+.required {
+    color: #d32f2f;
+}
+
+.file-input-wrapper {
+    position: relative;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    margin-bottom: 8px;
+}
+
+input[type="file"]:hover {
+    border-color: #007acc;
+}
+
+input[type="file"]:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+.file-status {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.file-status.selected {
+    color: #4caf50;
+    font-weight: 500;
+}
+
+.file-status.error {
+    color: #d32f2f;
+}
+
+.file-status.builtin {
+    color: #4caf50;
+    font-weight: 500;
+}
+
+/* 信息组样式 */
+.info-group {
+    background-color: #f0f8ff;
+    border: 1px solid #e3f2fd;
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.info-group .file-input-wrapper {
+    padding: 8px 0;
+}
+
+.info-icon {
+    color: #2196f3;
+    font-size: 1.1rem;
+    margin-left: 5px;
+}
+
+/* 语言映射按钮样式 */
+.language-info-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #f0f8ff;
+    border: 2px solid #007acc;
+    border-radius: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: #007acc;
+    font-weight: 500;
+}
+
+.language-info-button:hover {
+    background-color: #007acc;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 122, 204, 0.3);
+}
+
+.language-info-button .info-icon {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.language-info-button .info-text {
+    font-size: 0.85rem;
+}
+
+/* 文本输入框样式 */
+.text-input-wrapper {
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    margin-bottom: 8px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+.input-help {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+/* 浮窗样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+    background-color: #f8f9fa;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-description {
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.language-mappings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.language-mapping-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+}
+
+.language-mapping-item .language-pair {
+    font-weight: 500;
+    color: #333;
+}
+
+.language-mapping-item .arrow {
+    color: #007acc;
+    margin: 0 8px;
+}
+
+.language-mapping-item .language-code {
+    color: #666;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* 按钮样式 */
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.process-btn {
+    background-color: #007acc;
+    color: white;
+}
+
+.process-btn:hover:not(:disabled) {
+    background-color: #005a99;
+}
+
+.process-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background-color: #666;
+    color: white;
+}
+
+.reset-btn:hover {
+    background-color: #555;
+}
+
+.download-btn {
+    background-color: #4caf50;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+.download-btn:hover {
+    background-color: #45a049;
+}
+
+.retry-btn {
+    background-color: #ff9800;
+    color: white;
+}
+
+.retry-btn:hover {
+    background-color: #f57c00;
+}
+
+/* 加载动画 */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff40;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 进度条样式 */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #4caf50;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    font-weight: 500;
+    color: #333;
+    min-width: 40px;
+}
+
+.status-info {
+    padding: 15px;
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.status-info p {
+    color: #666;
+    font-style: italic;
+}
+
+/* 结果显示样式 */
+.result-summary {
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.result-value {
+    color: #666;
+}
+
+.result-value.success {
+    color: #4caf50;
+    font-weight: 500;
+}
+
+.result-value.error {
+    color: #d32f2f;
+    font-weight: 500;
+}
+
+/* 错误显示样式 */
+.error-content {
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', monospace;
+}
+
+.error-content h3 {
+    color: #d32f2f;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.error-content p {
+    color: #c62828;
+    margin-bottom: 5px;
+}
+
+/* 错误详情格式化样式 */
+.error-details {
+    line-height: 1.6;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.error-section-title {
+    color: #b71c1c;
+    font-weight: bold;
+    margin: 15px 0 8px 0;
+    padding: 8px;
+    background-color: #ffcdd2;
+    border-left: 4px solid #d32f2f;
+    border-radius: 4px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.error-list-item {
+    color: #c62828;
+    margin: 5px 0 5px 20px;
+    padding: 3px 0;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.error-bullet-item {
+    color: #c62828;
+    margin: 3px 0 3px 15px;
+    padding: 2px 0;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.error-key-value {
+    margin: 3px 0;
+    padding: 2px 8px;
+    background-color: #fce4ec;
+    border-radius: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.error-key-value .key {
+    font-weight: bold;
+    color: #880e4f;
+    flex-shrink: 0;
+}
+
+.error-key-value .value {
+    color: #ad1457;
+    font-family: monospace;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex: 1;
+    min-width: 0;
+}
+
+.error-status {
+    margin: 5px 0;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-family: monospace;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.error-status:contains("✓") {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+}
+
+.error-status:contains("❌") {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+.error-array {
+    background-color: #f3e5f5;
+    color: #4a148c;
+    padding: 4px 8px;
+    margin: 3px 0;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    word-break: break-all;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.error-text {
+    color: #c62828;
+    margin: 3px 0;
+    padding: 2px 0;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* 加载遮罩 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007acc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.loading-content p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* 底部样式 */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        margin: 0;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .progress-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .progress-text {
+        align-self: center;
+    }
+}
+
+/* 隐藏默认文件选择器的文本 */
+input[type="file"]::-webkit-file-upload-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007acc;
+    color: white;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 0.9rem;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #005a99;
+}
+
+/* 成功状态样式 */
+.success-section {
+    background-color: #e8f5e8;
+    border-color: #4caf50;
+}
+
+.success-section h2 {
+    color: #2e7d32;
+}
+
+/* 警告样式 */
+.warning-item {
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.warning-item h4 {
+    color: #856404;
+    margin-bottom: 5px;
+}
+
+.warning-item ul {
+    color: #856404;
+    margin-left: 20px;
+}
+
+/* 文件管理区域样式 */
+.file-management-section {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.file-management-section h2 {
+    color: #495057;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.file-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.file-count-info {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.refresh-btn, .clear-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.refresh-btn {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.refresh-btn:hover {
+    background-color: #138496;
+}
+
+.clear-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.clear-btn:hover {
+    background-color: #c82333;
+}
+
+.clear-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.file-list-container {
+    min-height: 120px;
+}
+
+.file-list-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px 0;
+    color: #6c757d;
+}
+
+.file-list-empty {
+    text-align: center;
+    padding: 40px 0;
+    color: #6c757d;
+}
+
+.file-list-empty p {
+    margin-bottom: 5px;
+}
+
+.empty-hint {
+    font-size: 0.9rem;
+    color: #adb5bd;
+}
+
+.file-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-item:hover {
+    background-color: #f8f9fa;
+}
+
+.file-info {
+    flex: 1;
+}
+
+.file-name {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 2px;
+    word-break: break-all;
+}
+
+.file-details {
+    font-size: 0.8rem;
+    color: #6c757d;
+    display: flex;
+    gap: 15px;
+}
+
+.file-size {
+    font-weight: 500;
+}
+
+.file-date {
+    font-style: italic;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .file-management-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .file-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .file-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .file-details {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

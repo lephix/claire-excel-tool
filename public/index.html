@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel数据处理工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Excel数据处理工具</h1>
+            <p>处理score_card文件并生成汇总数据</p>
+            <!-- 语言映射信息按钮 -->
+            <div class="language-info-button" id="languageInfoButton" title="查看语言映射详情">
+                <span class="info-icon">🌐</span>
+                <span class="info-text">38个语言映射</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- 文件管理区域 -->
+            <section class="file-management-section">
+                <h2>上传目录管理</h2>
+                <div class="file-management-header">
+                    <div class="file-count-info">
+                        <span id="fileCountText">加载中...</span>
+                    </div>
+                    <div class="file-actions">
+                        <button id="refreshFilesBtn" class="refresh-btn" title="刷新文件列表">🔄 刷新</button>
+                        <button id="clearFilesBtn" class="clear-btn" title="清空所有文件">🗑️ 清空目录</button>
+                    </div>
+                </div>
+
+                <div class="file-list-container" id="fileListContainer">
+                    <div class="file-list-loading" id="fileListLoading">
+                        <span class="spinner"></span>
+                        <span>加载文件列表...</span>
+                    </div>
+                    <div class="file-list" id="fileList" style="display: none;">
+                        <!-- 文件列表将在这里动态生成 -->
+                    </div>
+                    <div class="file-list-empty" id="fileListEmpty" style="display: none;">
+                        <p>📁 上传目录为空</p>
+                        <p class="empty-hint">上传文件后将在此处显示</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件上传区域 -->
+            <section class="upload-section">
+                <h2>文件选择</h2>
+
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <!-- summery.xlsx 文件 -->
+                    <div class="file-input-group">
+                        <label for="summeryFile">
+                            <span class="label-text">summery.xlsx 文件</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="summeryFile" name="summeryFile" accept=".xlsx,.xls" required>
+                            <span class="file-status" id="summeryStatus">未选择文件</span>
+                        </div>
+                    </div>
+
+
+                    <!-- score_card 文件 -->
+                    <div class="file-input-group">
+                        <label for="scoreCardFiles">
+                            <span class="label-text">score_card 文件（可多选）</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="scoreCardFiles" name="scoreCardFiles" accept=".xlsx,.xls" multiple required>
+                            <span class="file-status" id="scoreCardStatus">未选择文件</span>
+                        </div>
+                    </div>
+
+                    <!-- tracker 文件 -->
+                    <div class="file-input-group">
+                        <label for="trackerFile">
+                            <span class="label-text">tracker.xlsx 文件（追加数据目标文件）</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="trackerFile" name="trackerFile" accept=".xlsx,.xls" required>
+                            <span class="file-status" id="trackerStatus">未选择文件</span>
+                        </div>
+                    </div>
+
+                    <!-- 目标工作表名称 -->
+                    <div class="file-input-group">
+                        <label for="targetSheetName">
+                            <span class="label-text">目标工作表名称</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="text-input-wrapper">
+                            <input type="text" id="targetSheetName" name="targetSheetName"
+                                   placeholder="例如：TrackerData 或 Sheet1" required>
+                            <span class="input-help">指定数据写入的工作表名称，必须在tracker文件中存在</span>
+                        </div>
+                    </div>
+
+                    <!-- 开始处理按钮 -->
+                    <div class="button-group">
+                        <button type="submit" id="processButton" class="process-btn">
+                            <span id="buttonText">开始处理</span>
+                            <span id="loadingSpinner" class="spinner" style="display: none;"></span>
+                        </button>
+                        <button type="button" id="resetButton" class="reset-btn" style="display: none;">重置</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 进度显示区域 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <h2>处理进度</h2>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+
+                <div class="status-info">
+                    <p id="currentStep">准备开始...</p>
+                </div>
+            </section>
+
+            <!-- 结果显示区域 -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>处理结果</h2>
+
+                <div class="result-summary" id="resultSummary">
+                    <!-- 结果摘要将在这里动态生成 -->
+                </div>
+
+                <div class="download-section" id="downloadSection" style="display: none;">
+                    <button id="downloadButton" class="download-btn">下载处理结果</button>
+                </div>
+            </section>
+
+            <!-- 错误显示区域 -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <h2>错误信息</h2>
+                <div class="error-content" id="errorContent">
+                    <!-- 错误信息将在这里显示 -->
+                </div>
+                <button id="retryButton" class="retry-btn">重试</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Excel数据处理工具</p>
+        </footer>
+    </div>
+
+    <!-- 加载中遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>正在处理文件，请稍候...</p>
+        </div>
+    </div>
+
+    <!-- 语言映射浮窗 -->
+    <div class="modal-overlay" id="languageModalOverlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>内置语言映射表</h2>
+                <button class="modal-close" id="languageModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">系统已内置 38 个常用语言映射，无需手动上传</p>
+                <div class="language-mappings" id="languageMappings">
+                    <!-- 语言映射列表将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

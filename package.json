@@ -1,0 +1,37 @@
+{
+  "name": "excel-data-processor",
+  "version": "1.0.0",
+  "description": "Excel数据处理和整合工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "mkdir -p logs && node server.js 2>&1 | tee logs/app.log",
+    "start:bg": "mkdir -p logs && nohup node server.js > logs/app.log 2>&1 &",
+    "start:simple": "node server.js",
+    "dev": "mkdir -p logs && nodemon server.js 2>&1 | tee logs/dev.log",
+    "dev:simple": "nodemon server.js",
+    "logs": "tail -f logs/app.log",
+    "stop": "pkill -f 'node server.js'"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1",
+    "multer": "^1.4.5-lts.1",
+    "path": "^0.12.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "excel",
+    "data-processing",
+    "nodejs",
+    "web"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
